@@ -276,7 +276,7 @@ function positionalEncoding(maxLen, dModel) {
   return pe;
 }
 
-// suma posicion por posicion: embeddings + PE, igual que E[idxs] + PE
+// suma posición por posición: embeddings + PE, igual que E[idxs] + PE
 function addMatrices(A, B) {
   return A.map((row, i) => row.map((v, j) => v + B[i][j]));
 }
@@ -325,7 +325,7 @@ function multiHeadAttention(X, weights, nHeads, dK, maskFn) {
 
     const scores = matmul(Qh, transpose(Kh)).map(row => row.map(v => v / Math.sqrt(dK)));
 
-    // aplicar mascara (maskFn decide, por posicion (i,j), si va -inf)
+    // aplicar máscara (maskFn decide, por posición (i,j), si va -inf)
     const masked = scores.map((row, i) => row.map((v, j) => (maskFn(i, j, T) ? -Infinity : v)));
 
     const attnW = masked.map(softmaxRow);   // softmax fila por fila
@@ -475,7 +475,7 @@ document.getElementById('tempSlider').addEventListener('input', e => {
 });
 
 function heatColor(v) {
-  // escala secuencial de un solo tono (amber): mas atencion = mas oscuro
+  // escala secuencial de un solo tono (amber). Más atención = más oscuro
   if (v < 0.1) return 'var(--heat-0)';
   if (v < 0.25) return 'var(--heat-1)';
   if (v < 0.45) return 'var(--heat-2)';
