@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Proyecto 1</title>
+<title>Transformer Lab</title>
 <style>
   :root{
     --paper:#F5F6F2;
@@ -189,6 +189,7 @@
       <h2>Analisis de sentimiento</h2>
       <textarea id="clsInput" rows="2"></textarea>
       <button id="btnCls" disabled>Analizar</button>
+      <div class="hint" id="clsHint">Carga encoder_weights.json arriba para habilitar este panel.</div>
       <div id="clsResultWrap"></div>
     </div>
 
@@ -202,6 +203,7 @@
         <span id="tempVal">0.9</span>
       </div>
       <button id="btnGpt" disabled>Generar</button>
+      <div class="hint" id="gptHint">Carga gpt_weights.json arriba para habilitar este panel.</div>
       <div id="gptResultWrap"></div>
     </div>
 
