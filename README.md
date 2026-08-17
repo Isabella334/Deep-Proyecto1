@@ -1,16 +1,22 @@
-# React + Vite
+# Proyecto 1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Enlace al video:** https://youtu.be/sYwjc3bGPPY 
 
-Currently, two official plugins are available:
+## Descripcion general
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Este proyecto implementa, desde cero y con tensores PyTorch puros, dos arquitecturas Transformer sobre el corpus SST-2:
 
-## React Compiler
+1. **Transformer Encoder** para clasificación de sentimientos (positivo/negativo), usando un token especial `[CLS]` cuya representación final se usa para clasificar.
+2. **Mini-GPT decoder-only** para modelado de lenguaje, que reutiliza los mismos bloques del encoder pero con mascara causal, para generar texto palabra por palabra.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Ambos modelos comparten la misma arquitectura base (multi-head self-attention, positional encoding sinusoidal, layer normalization, feed-forward network), y la diferencia central entre ellos es únicamente que se enmascara antes del softmax de atención: padding en el encoder, posiciones futuras (mascara causal) en el GPT.
 
-## Expanding the ESLint configuration
+## Como re-generar los pesos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Si el notebook se vuelve a entrenar, los archivos JSON deben regenerarse corriendo la celda de exportacion de pesos en la Parte 3 del notebook, para que el artifact refleje el modelo más reciente.
+
+## Limitaciones conocidas
+
+Ambos modelos se entrenan con un corpus muy pequeño (300 oraciones para clasificación, 400 para el Mini-GPT) y una sola capa de encoder/decoder, por lo que:
+- El encoder puede clasificar incorrectamente oraciones con vocabulario poco frecuente o construcciones sutiles, incluso con alta confianza.
+- El Mini-GPT genera texto con palabras válidas del vocabulario pero sin coherencia gramatical sostenida más alla de 2-3 palabras.
